@@ -1,15 +1,12 @@
-
-
-Что это такое?
+# Что это такое?
 Jenkins — система для обеспечения процесса непрерывной интеграции (CI) программного обеспечения. Jenkins написан на Java и у инструмента открытый исходный код.
-
 Репозиторий [[ссылка]](https://github.com/jenkins-infra/jenkins.io)
 Сайт [[ссылка]](https://www.jenkins.io/)
-Как обычно происходит процесс запуска тестов
+## Как обычно происходит процесс запуска тестов
 Локально
-
-
+<img width="914" height="404" alt="image" src="https://github.com/user-attachments/assets/b2750d5c-47f0-48e2-a1da-46b0e4ac24bc" />
 Удаленно
+<img width="953" height="466" alt="image" src="https://github.com/user-attachments/assets/03e8f443-59fd-414a-bb82-ddff01fdec56" />
 
 
 Создаём задачу/джобу в Jenkins

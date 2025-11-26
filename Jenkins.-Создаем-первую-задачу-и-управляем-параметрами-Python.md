@@ -200,7 +200,8 @@ H 12 * * 1
 ```
 H * * * *
 ```
+<img width="920" height="394" alt="image" src="https://github.com/user-attachments/assets/c70eeb9c-254f-4d68-a717-424600f4e71d" />
 
-
-Клонирование проекта
+### Клонирование проекта
 Для клонирования проекта необходимо перейти на главной странице(Dashboard) Jenkins кликнуть на кнопку New Item. Указать имя для проекта. Проскролить ниже к блоку Copy from и в поле Name вводим имя проекта, который будем клонировать. Из выпадающего списка выбираем проект, который будем клонировать. Нажимаем OK.
+<img width="895" height="380" alt="image" src="https://github.com/user-attachments/assets/c6080584-c2bc-4ab2-97da-32d9be6bf655" />

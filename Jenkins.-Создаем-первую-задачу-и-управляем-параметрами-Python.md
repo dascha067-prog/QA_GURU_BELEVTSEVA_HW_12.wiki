@@ -41,16 +41,11 @@ pytest .
 ```
 Чтобы добавить Allure-отчёт переходим к блоку Post-build Actions, выбираем и кликаем на Add post-build action и в выпадающем списке кликаем на Allure Report. В поле Path проверяем, чтобы путь указывал на правильную директорию в проекте, а именно на allure-results. Нажимаем Save для сохранения настроек.
 <img width="915" height="889" alt="image" src="https://github.com/user-attachments/assets/24bdfe24-05f7-4b2b-9016-3e1a71cbc3ab" />
-
-
-
-
-
-Добавляем аттачменты
+### Добавляем аттачменты
 Jenkins в паре с Allure позволяет автоматически запускать тесты и снабжать их подробными отчётами с различными аттачментами: логи, скриншоты, скринкасты, исходный код страницы и другое.
 
 Для этого необходимо сперва добавить некоторые утилиты в код тестов. Для этого в директории utils в проекте создаем файл attach.py и пропишем в нём реализацию аттачментов:
-
+```
 import allure
 from allure_commons.types import AttachmentType
 
@@ -68,18 +63,18 @@ def add_logs(browser):
 def add_html(browser):
     html = browser.driver.page_source
     allure.attach(html, 'page_source', AttachmentType.HTML, '.html')
+```
 В коде тестов можно вызывать эти функции для добавления необходимых аттачей. К примеру:
-
+```
 attach.add_html(browser)
 attach.add_screenshot(browser)
 attach.add_logs(browser)
-Selenoid
+```
+### Selenoid
 Для добавления Selenoid в проект переходим во вкладку Capabilities, выбираем Python и копируем код.
-
-
-
+<img width="891" height="380" alt="image" src="https://github.com/user-attachments/assets/b4e4b787-ac48-4851-b830-7337a1397243" />
 Далее код необходимо модернизировать:
-
+```
 options = Options()
 selenoid_capabilities = {
     "browserName": "chrome",
@@ -96,9 +91,10 @@ driver = webdriver.Remote(
     options=options)
 
 browser.config.driver = driver
-Добавляем видео
+```
+### Добавляем видео
 Для добавления видео заменим параметр enableVideo из кода выше на True:
-
+```
 options = Options()
 selenoid_capabilities = {
     "browserName": "chrome",
@@ -115,8 +111,9 @@ driver = webdriver.Remote(
     options=options)
 
 browser.config.driver = driver
+```
 Далее в файле attach.py добавим соответствующую функцию:
-
+```
 # скринкаст
 def add_video(browser):
     video_url = f"{selenoid_url}/video/" + browser.driver.session_id + ".mp4"
@@ -124,22 +121,26 @@ def add_video(browser):
            + video_url \
            + "' type='video/mp4'></video></body></html>"
     allure.attach(html, 'video_' + browser.driver.session_id, AttachmentType.HTML, '.html')
+```
 Добавить видео в коде теста можно следующим образом:
-
+```
 attach.add_video(browser)
-Добавляем .env
+```
+### Добавляем .env
 Для безопасного хранения конфиденциальной информации, такой как логины, пароли, ключи и т.д., в проекте создаем файл .env и прописываем в нем переменные:
-
+```
 SELENOID_LOGIN=login
 SELENOID_PASS=password
 SELENOID_URL=selenoid_url
+```
 Вместо login, password и selenoid_url прописываем свои значения. Данный файл храниться в .gitignore и не попадает в репозиторий.
 
 Для работы с переменными из файла .env в коде тестов устанавливаем библиотеку python-dotenv:
-
+```
 pip install python-dotenv
+```
 В файле conftest.py прописываем:
-
+```
 from dotenv import load_dotenv
 import os
 
@@ -150,61 +151,55 @@ def load_env():
 selenoid_login = os.getenv("SELENOID_LOGIN")
 selenoid_pass = os.getenv("SELENOID_PASS")
 selenoid_url = os.getenv("SELENOID_URL")
-Добавляем .env в Jenkins
+```
+### Добавляем .env в Jenkins
 Для того чтобы Jenkins мог использовать переменные из файла .env необходимо их добавить в него. Для этого в блоке Build Steps и кликаем на Add build step и в выпадающем списке кликаем на Create/Update Text File.
-
-
-
+<img width="889" height="435" alt="image" src="https://github.com/user-attachments/assets/7b437c11-bfcd-4bd5-b1f6-8bfd01065a8a" />
 В появившемся окне в поле File Path вводим .env, а в поле Text File Content прописываем переменные из файла .env. Обязательно указываем отметки в Create at Workspace и Overwrite file.
 
 Важно! Блок с .env всегда должен быть выше блока с Execute shell. Нажимаем Save для сохранения настроек.
-
-
-
-Добавляем параметризацию
+<img width="885" height="448" alt="image" src="https://github.com/user-attachments/assets/19b2ab9e-0a15-47b6-ba9d-fad5bca2c631" />
+### Добавляем параметризацию
 Для добавления параметризации необходимо в блоке General поставить галочку в поле This project is parameterized и выбрать тип параметра.
-
-
-
+<img width="926" height="442" alt="image" src="https://github.com/user-attachments/assets/1fed7e7b-813a-4f25-88d5-20d589c34f9a" />
 Если выбрать параметр String Parameter то в поле Name вводим имя переменной, а в поле Default Value вводим значение переменной которое будет использоваться по умолчанию.
-
-
+<img width="825" height="328" alt="image" src="https://github.com/user-attachments/assets/a4098db1-5bf3-4359-989c-f2dd0f2bdf5f" />
 
 Если выбрать параметр Choice Parameter то в поле Name вводим имя переменной, а в поле Choices вводим значения переменной в столбик. А в поле Description вводим описание переменной.
-
-
+<img width="881" height="360" alt="image" src="https://github.com/user-attachments/assets/8d34ee39-467d-497e-8943-efa48b1b7270" />
 
 При добавлении параметризации в команде запуска тестов необходимо указать переменные. Пример реализации если в коде указаны реализация парсера версии браузера и в jenkins реализуем выбор нужной версии:
-
+```
 pytest  --browser_version=${BROWSER_VERSION}
+```
 Если необходимо добавить несколько переменных, то в команде запуска тестов указываем их через пробел.
-
 Если необходимо запустить определенную папку с тестами, то это можно реализовать следующим образом:
-
-
-
+<img width="848" height="433" alt="image" src="https://github.com/user-attachments/assets/fb2d2fd1-9ef9-43d6-91f1-0330fb5ddd13" />
 Команда запуска тестов будет выглядеть следующим образом:
-
+```
 pytest ${TESTS_TYPE}
+```
 Если добавляются параметры, которые не влияют на запуск тестов или на конфигурацию, то изменять команду запуска не нужно.
 
-Изменяем количество отображающихся билдов/прогонов тестов
+### Изменяем количество отображающихся билдов/прогонов тестов
 Для изменения количества отображающихся билдов/прогонов тестов в блоке General ставим отметку Discard old builds. В поле Max # of builds to keep вводим количество отображаемых билдов/прогонов тестов.
+<img width="899" height="398" alt="image" src="https://github.com/user-attachments/assets/da9f8e57-06b5-414a-8858-aa75b9fb0a4e" />
 
-
-
-Добавляем таймер для запуска тестов
+### Добавляем таймер для запуска тестов
 Для добавления таймера для запуска тестов в блоке Build Triggers ставим отметку Build periodically. В поле Schedule вводим время запуска тестов. Для этого можно использовать следующие команды:
 
 Запускать тесты каждый день в 12:00:
-
+```
 H 12 * * *
+```
 Запускать тесты каждый понедельник в 12:00:
-
+```
 H 12 * * 1
+```
 Запускать тесты каждый час:
-
+```
 H * * * *
+```
 
 
 Клонирование проекта

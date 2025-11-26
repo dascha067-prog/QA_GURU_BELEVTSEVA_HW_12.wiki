@@ -8,49 +8,39 @@ Jenkins — система для обеспечения процесса неп
 Удаленно
 <img width="953" height="466" alt="image" src="https://github.com/user-attachments/assets/03e8f443-59fd-414a-bb82-ddff01fdec56" />
 
-
-Создаём задачу/джобу в Jenkins
+# Создаём задачу/джобу в Jenkins
 Для создания новой задачи необходимо на главной странице(Dashboard) Jenkins кликнуть на кнопку New Item.
-
-
-
+<img width="926" height="458" alt="image" src="https://github.com/user-attachments/assets/338d9018-ee4b-44da-accf-9c483cc3ae09" />
 Далее указать её название и выбрать тип Freestyle project. Нажимаем OK.
-
-
-
+<img width="1024" height="445" alt="image" src="https://github.com/user-attachments/assets/2c5c9e5b-3596-4698-b16d-bf223a749131" />
 Далее переходим во вкладку Configure.
-
-
-
-Настраиваем задачу
+<img width="919" height="446" alt="image" src="https://github.com/user-attachments/assets/b8f679b6-056d-4cc8-a32f-ab76c805f762" />
+### ## Настраиваем задачу
 Так как на сервере могут работать несколько агентов под разные задачи, то во время настройки задачи необходимо указать актуального Jenkins-агента. В нашем случае мы запускаем тесты на Python, поэтому переходим в настройки задачи, ставим галочку в поле Restrict where this project can be run и в поле Label Expression вводим python.
-
-
-
+<img width="894" height="427" alt="image" src="https://github.com/user-attachments/assets/623e86ff-27af-4289-a6b4-203f2060d375" />
 В блоке Source Code Management выбираем Git и в строку Repository URL вставляем ссылку на репозиторий. Немного проскролив ниже к блоку Branches to build в поле ввода Branch Specifier указываем ветку, которую будем тестировать.
 
 Важно! По умолчанию в поле Branch Specifier указана ветка *master, что означает, что Jenkins будет тестировать эту ветку. Если у вас ветка main или любая другая, то необходимо указать ее заменив значение.
-
-
-
+<img width="902" height="442" alt="image" src="https://github.com/user-attachments/assets/8cc903bb-cabe-48f5-bf6b-f97429c3f91c" />
 После этого необходимо добавить шаги сборки. Переходим к блоку Build Environment. В разделе Build Steps кликаем на Add build step и в выпадающем списке кликаем на Execute shell.
-
-
-
+<img width="927" height="436" alt="image" src="https://github.com/user-attachments/assets/76c7d457-710a-44bd-8f0c-4acd9656f174" />
 В появившемся поле вводим следующий скрипт для установки виртуального окружения и запуска тестов которые используют requirements.txt:
-
+```
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pytest .
+```
 Если в проекте используется poetry, то скрипт будет выглядеть следующим образом:
-
+```
 python -m venv .venv
 source .venv/bin/activate
 pip install poetry 
 poetry install
 pytest .
+```
 Чтобы добавить Allure-отчёт переходим к блоку Post-build Actions, выбираем и кликаем на Add post-build action и в выпадающем списке кликаем на Allure Report. В поле Path проверяем, чтобы путь указывал на правильную директорию в проекте, а именно на allure-results. Нажимаем Save для сохранения настроек.
+<img width="915" height="889" alt="image" src="https://github.com/user-attachments/assets/24bdfe24-05f7-4b2b-9016-3e1a71cbc3ab" />
 
 
 
